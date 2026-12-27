@@ -118,7 +118,7 @@ html.overhead-only .sceneSplit,html.game-fit.overhead-only .sceneSplit,html.game
 </style>
 </head>
 <body><main class="shell">
-<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span></h1><small class="versionLabel">v0.6.2</small></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button><button id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false">⛶</button></div></header>
+<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span></h1><small class="versionLabel">v0.6.3</small></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button><button id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false">⛶</button></div></header>
 <div class="layout"><section><div class="track"><div class="tracktop"><div id="trackName"><b>01</b> &nbsp; THE SWITCHBACKS</div><div class="live" id="trackStatus">Ready to race</div></div><div class="sceneSplit"><div class="canvaswrap"><canvas id="game" aria-label="Three-dimensional cockpit maze racing game" tabindex="0"></canvas><div class="message" id="message" role="status"></div><div class="overlay" id="overlay"><div class="intro"><div class="eyebrow" id="introTag">Arcade pursuit racing</div><h2 id="introTitle">OWN THE<br>CIRCUIT.</h2><p id="introText">Race through escape tunnels, grab bonus fruit and charge up MEGA mode. Hold the accelerator to drive; release to stop.</p><div class="trackPicker"><label for="mapSelect">CIRCUIT</label><select id="mapSelect"><option value="labyrinth" selected>Neon Labyrinth</option><option value="switchbacks">The Switchbacks</option><option value="retro">Retro Ring</option></select></div><button class="primary" id="start">START ENGINE</button><small id="introHint">Hold accelerate or boost · Slide steering toggle to queue a turn</small></div></div></div><aside class="navPane" aria-label="Live overhead map"><canvas id="navMap" aria-label="Follow map, north up. Tap to switch between zoomed and whole-maze views." title="Tap to zoom out or back in"></canvas></aside></div><div class="legend"><span><i class="dot"></i>Charge +10</span><span><i class="dot powerdot"></i>Mega charge +100</span><span><i class="dot" style="background:#ff829d"></i>Bonus fruit</span><span><i class="dot enemy"></i>Pursuit car</span><span><i class="dot exit"></i>Starting bay</span></div></div>
 <div class="touch"><div class="cluster"><button id="steer" class="steer" type="button" aria-label="Steering toggle. Slide left or right; tap center to cancel a queued turn" title="Slide left or right; tap center to cancel"><span class="steerRail"></span><span class="steerLeft" aria-hidden="true">◀</span><span class="steerRight" aria-hidden="true">▶</span><span class="steerKnob" aria-hidden="true"><i></i><i></i><i></i></span></button><button data-key="ArrowDown" aria-label="Turn around" title="Queue U-turn">↶</button></div><div class="pedals"><button id="accelerate" type="button" data-key="Space" aria-pressed="false" aria-label="Hold to accelerate; release to brake">ACCELERATE</button><button id="boostPedal" type="button" data-key="ShiftLeft" aria-pressed="false">⚡ BOOST</button></div></div>
 <div class="mobileStats"><span>Score <b id="mScore">0</b></span><span id="mLives">●●●</span><span id="mCharges">0/183</span><span id="mTrack">Switchbacks</span><span>R<span id="mRound">1</span></span></div>
@@ -721,14 +721,6 @@ function drawNavMap(now){
     g.fillStyle=special?'#89f6ff':'#f9ce71';g.fill();
   }
   if(fruit&&inView(fruit.x,fruit.y)){const x=X(fruit.x),y=Y(fruit.y),r=Math.max(3,u*.48);g.fillStyle='#ff75ae';g.strokeStyle='#ffe4ed';g.lineWidth=1;g.beginPath();g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();g.fill();g.stroke();}
-  const j=upcomingJunction();
-  if(j&&queued!==null){
-    const xx=X(j.x),yy=Y(j.y),r=u*.42,turn=(j.dir+queued+4)%4;
-    const allowed=queued===2||queued===-1&&j.left||queued===1&&j.right;
-    g.save();g.strokeStyle='#ffd95a';g.fillStyle='#ffd95a';g.lineWidth=Math.max(1,u*.16);g.beginPath();g.arc(xx,yy,r,0,7);g.stroke();
-    if(allowed){g.translate(xx,yy);g.rotate(turn*Math.PI/2);g.beginPath();g.moveTo(u*.35,0);g.lineTo(u*1.14,0);g.stroke();g.beginPath();g.moveTo(u*1.25,0);g.lineTo(u*.79,-u*.28);g.lineTo(u*.79,u*.28);g.closePath();g.fill();}
-    g.restore();
-  }
   for(const e of opponents){if(e.dormant>0||e.delay>0||!inView(e.x,e.y))continue;
     const x=X(e.x),y=Y(e.y),r=Math.max(2.6,u*.35);g.fillStyle=power>0?'#8ec5ff':e.color;g.strokeStyle='#080c16';g.lineWidth=Math.max(.6,u*.075);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();g.stroke();
     if(r>=3){g.fillStyle='#fff3e8';for(const d of [-1,1]){g.beginPath();g.arc(x+d*r*.32,y-r*.12,r*.17,0,7);g.fill()}}
@@ -830,18 +822,30 @@ function proximityPing(){
   }catch{}
 }
 function panel(x,y,w,h,stroke='#42637d'){ctx.fillStyle='#08121fe9';ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(x,y,w,h,7);ctx.fill();ctx.stroke();}
+// Keep the forward scene unobstructed in landscape; status chips share the right column.
+function landscapeHUD(){
+  const v=window.visualViewport,w=v?v.width:window.innerWidth,h=v?v.height:window.innerHeight;
+  return Number.isFinite(w)&&Number.isFinite(h)?w>=h:cw>=ch;
+}
+function rightHUDWidth(){return Math.min(180,cw*.33);}
+function junctionLayout(){
+  const side=landscapeHUD(),compact=side&&ch<230;
+  const w=side?rightHUDWidth():Math.min(cw*.37,214),h=compact?44:ch<350?55:68;
+  return {side,compact,w,h,x:side?cw-w-7:(cw-w)*.5,y:8};
+}
 function junctionHUD(){
-  let j=upcomingJunction();if(!j)return;
-  let w=Math.min(cw*.37,214),h=ch<350?55:68,x=(cw-w)*.5,y=8;
+  let j=upcomingJunction();if(!j)return 8;
+  let {side,compact,w,h,x,y}=junctionLayout(),cx=x+w*.5;
   panel(x,y,w,h,j.dist<1.2?'#f4ce51':'#55b6d5');
-  ctx.textAlign='center';ctx.font='bold '+(ch<350?10:12)+'px Arial';ctx.fillStyle='#bdddeb';
-  ctx.fillText((j.tunnel?'ESCAPE TUNNEL':guide.arc?'NEXT JUNCTION':'JUNCTION')+' · '+Math.max(0,Math.round(j.dist*9))+' m',cw*.5,y+13);
+  ctx.textAlign='center';ctx.font='bold '+(compact?9:ch<350?10:12)+'px Arial';ctx.fillStyle='#bdddeb';
+  ctx.fillText((j.tunnel?'ESCAPE TUNNEL':guide.arc?'NEXT JUNCTION':'JUNCTION')+' · '+Math.max(0,Math.round(j.dist*9))+' m',cx,y+(compact?11:13),w-8);
   const opts=[[-1,'←',j.left],[0,'↑',j.forward],[1,'→',j.right]];
-  for(let i=0;i<3;i++){let [q,arrow,avail]=opts[i],cx=x+w*(i+.5)/3;
-    if(avail&&queued===q){ctx.fillStyle='#e7c353';ctx.beginPath();ctx.roundRect(cx-w*.13,y+17,w*.26,h-33,5);ctx.fill();}
-    ctx.fillStyle=!avail?'#405264':queued===q?'#0e1825':'#79f4cb';ctx.font='900 '+(ch<350?22:27)+'px Arial';ctx.fillText(arrow,cx,y+(ch<350?38:45));}
-  ctx.fillStyle=queued!==null?'#ffda57':'#a2bbcb';ctx.font='bold '+(ch<350?9:11)+'px Arial';
-  let msg=queued===2?'U-TURN QUEUED':queued===-1?'LEFT QUEUED':queued===1?'RIGHT QUEUED':j.tunnel?'WARP TO OTHER SIDE':guide.arc?'SMOOTH CORNER':'CHOOSE YOUR ROUTE';ctx.fillText(msg,cw*.5,y+h-5);ctx.textAlign='left';
+  for(let i=0;i<3;i++){let [q,arrow,avail]=opts[i],ax=x+w*(i+.5)/3;
+    if(avail&&queued===q){ctx.fillStyle='#e7c353';ctx.beginPath();ctx.roundRect(ax-w*.13,y+(compact?14:17),w*.26,h-(compact?26:33),5);ctx.fill();}
+    ctx.fillStyle=!avail?'#405264':queued===q?'#0e1825':'#79f4cb';ctx.font='900 '+(compact?19:ch<350?22:27)+'px Arial';ctx.fillText(arrow,ax,y+(compact?29:ch<350?38:45),w*.30);}
+  ctx.fillStyle=queued!==null?'#ffda57':'#a2bbcb';ctx.font='bold '+(compact?8:ch<350?9:11)+'px Arial';
+  let msg=queued===2?'U-TURN QUEUED':queued===-1?'LEFT QUEUED':queued===1?'RIGHT QUEUED':j.tunnel?'WARP TO OTHER SIDE':guide.arc?'SMOOTH CORNER':'CHOOSE YOUR ROUTE';ctx.fillText(msg,cx,y+h-5,w-8);ctx.textAlign='left';
+  return side?y+h+4:8;
 }
 function warningHUD(){
   const w=Math.min(cw*.27,195),x=9,y=view==='overhead'?8:8+Math.min(ch*.175,65)+15+8,lh=ch<350?24:30;
@@ -942,19 +946,24 @@ function drawPerspective(now,chase){
   F=chase?Math.min(cw*.43,ch*.94):cw/(2*Math.tan(Math.PI*.29));
   drawRoad();drawTubeCeiling();drawWalls();drawTunnelRibs();drawTrackObjects(now);
   if(chase){drawChasePod();chaseInstruments();}else cockpitHUD(now);
-  rearMirror(now);junctionHUD();warningHUD();arcadeFX(now);
+  rearMirror(now);const statusY=junctionHUD();warningHUD();arcadeFX(now,statusY);
 }
-function arcadeFX(now){
-  const ww=Math.min(156,cw*.28),xx=cw-ww-7,yy=8;
+function arcadeFX(now,statusY=8){
+  const side=landscapeHUD(),compact=side&&ch<230,ww=side?rightHUDWidth():Math.min(156,cw*.28),xx=cw-ww-7,megaH=compact?20:25,fruitH=compact?23:24;
+  let yy=statusY;
   if(power>0){
-    panel(xx,yy,ww,25,'#ffda57');ctx.fillStyle='#ffeb9a';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText('MEGA · '+power.toFixed(1)+'s',xx+ww/2,yy+12,ww-8);ctx.fillStyle='#ffd43e';ctx.fillRect(xx+4,yy+18,(ww-8)*clamp(power/10,0,1),3);ctx.textAlign='left';
+    panel(xx,yy,ww,megaH,'#ffda57');ctx.fillStyle='#ffeb9a';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText('MEGA · '+power.toFixed(1)+'s',xx+ww/2,yy+(compact?10:12),ww-8);ctx.fillStyle='#ffd43e';ctx.fillRect(xx+4,yy+megaH-7,(ww-8)*clamp(power/10,0,1),3);ctx.textAlign='left';yy+=megaH+3;
     ctx.save();ctx.strokeStyle='#ffd96655';ctx.lineWidth=Math.min(4,ch*.015);ctx.strokeRect(2,2,cw-4,ch-4);
     if(player.speed>2.9&&view!=='overhead'){ctx.strokeStyle='#fff1b03d';for(let i=0;i<10;i++){let t=(i*.17+now*1.6)%1,side=i%2?1:-1,x=cw*.5+side*(cw*.30+t*cw*.19),y=ch*(.45+t*.45);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+side*cw*.035,y+ch*.035);ctx.stroke();}}ctx.restore();
   }
-  if(fruit){fruitGuidance();const d=fruit.distance,relative=fruit.routeDir===null?0:wrapAngle(fruit.routeDir*Math.PI/2-player.a),arrow=d===0?'●':Math.abs(relative)<Math.PI*.25?'↑':Math.abs(relative)>Math.PI*.75?'↓':relative>0?'→':'←';const y=yy+(power>0?28:0);panel(xx,y,ww,24,'#d4649c');ctx.fillStyle='#ffc0dd';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillText(fruit.name.toUpperCase()+' +'+fruit.value,xx+ww/2,y+10,ww-8);ctx.fillStyle='#ffdef0';ctx.fillText(arrow+' '+Math.round(d*9)+' m',xx+ww/2,y+20,ww-8);ctx.textAlign='left';}
+  if(fruit){fruitGuidance();const d=fruit.distance,relative=fruit.routeDir===null?0:wrapAngle(fruit.routeDir*Math.PI/2-player.a),arrow=d===0?'●':Math.abs(relative)<Math.PI*.25?'↑':Math.abs(relative)>Math.PI*.75?'↓':relative>0?'→':'←';const y=yy;panel(xx,y,ww,fruitH,'#d4649c');ctx.fillStyle='#ffc0dd';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillText(fruit.name.toUpperCase()+' +'+fruit.value,xx+ww/2,y+10,ww-8);ctx.fillStyle='#ffdef0';ctx.fillText(arrow+' '+Math.round(d*9)+' m',xx+ww/2,y+fruitH-4,ww-8);ctx.textAlign='left';yy+=fruitH+3;}
+  // Short-lived notices follow the status column instead of overlapping it.
+  const msg=$('message');
+  msg.style.top=side?Math.max(8,yy+2)+'px':'65px';
+  msg.style.maxWidth=side?ww+'px':'28%';
   if(warpFlash>0){ctx.fillStyle='rgba(112,242,231,'+Math.min(.23,warpFlash*.38)+')';ctx.fillRect(0,0,cw,ch);ctx.strokeStyle='#72f7de';ctx.lineWidth=2;ctx.strokeRect(3,3,cw-6,ch-6);}
 }
-function draw(now){if(view==='overhead'){drawOverhead(now);junctionHUD();warningHUD();arcadeFX(now);}else{drawPerspective(now,view==='chase');drawNavMap(now);}}
+function draw(now){if(view==='overhead'){drawOverhead(now);const statusY=junctionHUD();warningHUD();arcadeFX(now,statusY);}else{drawPerspective(now,view==='chase');drawNavMap(now);}}
 
 $('sound').onclick=toggleSound;$('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));
 function updateHUD(){if(state!=='playing'&&steerPointer!==null)releaseSteer();steerFeedback();threats=threatScan();proximityPing();let n=total-dots.size;$('mScore').textContent=score;$('mLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives);$('mCharges').textContent=n+'/'+total;$('mRound').textContent=round;document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key,q={ArrowLeft:-1,ArrowRight:1,ArrowDown:2}[k];b.classList.toggle('active',q!==undefined?queued===q:held(k));});$('score').textContent=String(score).padStart(5,'0');$('best').textContent=best.toLocaleString();$('round').textContent=String(round).padStart(2,'0');$('lives').innerHTML='●'.repeat(lives)+'<span class="mutedlife">'+ '●'.repeat(3-lives)+'</span>';$('charges').textContent=n+' / '+total;$('progress').style.width=(n/total*100)+'%';$('speed').textContent=Math.round(Math.abs(player.speed)*31);$('speedBar').style.width=Math.min(100,Math.abs(player.speed)/6.25*100)+'%';$('nitro').textContent=Math.round(boost)+'%';$('nitroBar').style.width=boost+'%';$('power').textContent=power>0?'MEGA '+power.toFixed(1)+'s': 'OFFLINE';}
