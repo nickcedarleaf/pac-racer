@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PAC-RACER · Neon Circuit</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grand Theft PAC-RACER · Neon Circuit</title>
 <meta name="theme-color" content="#080c16"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PAC-RACER">
@@ -115,13 +115,26 @@ html.overhead-only .sceneSplit,html.game-fit.overhead-only .sceneSplit,html.game
 /* Status messages live to the side of the road, never in the driving line of sight. */
 .canvaswrap .message{top:65px;right:7px;bottom:auto;left:auto;transform:none;max-width:28%;padding:5px 7px;white-space:normal;overflow-wrap:anywhere;font-size:10px;line-height:1.2;text-align:right;pointer-events:none}
 #navMap{cursor:pointer}
+/* Original arcade wordmark and a readable score below the controls, not over the road. */
+.brandTag{font-size:12px;line-height:1.05;letter-spacing:2.1px;font-style:italic;font-weight:900;color:#d8eafa;margin:0 0 3px 2px;white-space:nowrap}
+html.game-fit header{height:43px}
+html.game-fit .brandTag{font-size:8px;letter-spacing:1.6px;margin-bottom:2px}
+html.game-fit.portrait-game header{height:41px}
+.mobileStats{align-items:center;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mobileStats .mobileScore{display:flex;gap:4px;align-items:baseline;font-size:9px;font-weight:800;color:#b5c8dc}
+.mobileStats .mobileScore b{font-size:19px;font-weight:900;line-height:1.05;letter-spacing:-.4px;color:var(--yellow)}
+.mobileStats .mobileBest{font-size:9px;font-weight:700}
+.mobileStats .mobileBest b{font-size:12px;color:#d0e3f5}
+html.game-fit .mobileStats{min-height:25px;align-items:center}
+@media(max-width:380px) and (orientation:portrait){.mobileStats #mTrack{display:none}}
+@media(max-height:320px) and (orientation:landscape){html.game-fit header{height:38px}.mobileStats .mobileScore b{font-size:17px}html.game-fit .mobileStats{min-height:22px}}
 </style>
 </head>
 <body><main class="shell">
-<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span></h1><small class="versionLabel">v0.6.3</small></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button><button id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false">⛶</button></div></header>
-<div class="layout"><section><div class="track"><div class="tracktop"><div id="trackName"><b>01</b> &nbsp; THE SWITCHBACKS</div><div class="live" id="trackStatus">Ready to race</div></div><div class="sceneSplit"><div class="canvaswrap"><canvas id="game" aria-label="Three-dimensional cockpit maze racing game" tabindex="0"></canvas><div class="message" id="message" role="status"></div><div class="overlay" id="overlay"><div class="intro"><div class="eyebrow" id="introTag">Arcade pursuit racing</div><h2 id="introTitle">OWN THE<br>CIRCUIT.</h2><p id="introText">Race through escape tunnels, grab bonus fruit and charge up MEGA mode. Hold the accelerator to drive; release to stop.</p><div class="trackPicker"><label for="mapSelect">CIRCUIT</label><select id="mapSelect"><option value="labyrinth" selected>Neon Labyrinth</option><option value="switchbacks">The Switchbacks</option><option value="retro">Retro Ring</option></select></div><button class="primary" id="start">START ENGINE</button><small id="introHint">Hold accelerate or boost · Slide steering toggle to queue a turn</small></div></div></div><aside class="navPane" aria-label="Live overhead map"><canvas id="navMap" aria-label="Follow map, north up. Tap to switch between zoomed and whole-maze views." title="Tap to zoom out or back in"></canvas></aside></div><div class="legend"><span><i class="dot"></i>Charge +10</span><span><i class="dot powerdot"></i>Mega charge +100</span><span><i class="dot" style="background:#ff829d"></i>Bonus fruit</span><span><i class="dot enemy"></i>Pursuit car</span><span><i class="dot exit"></i>Starting bay</span></div></div>
+<header><div class="brand"><div class="mark">PR</div><div><div class="brandTag">GRAND THEFT</div><h1>PAC<span>–RACER</span></h1><small class="versionLabel">v0.6.4</small></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button><button id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false">⛶</button></div></header>
+<div class="layout"><section><div class="track"><div class="tracktop"><div id="trackName"><b>01</b> &nbsp; THE SWITCHBACKS</div><div class="live" id="trackStatus">Ready to race</div></div><div class="sceneSplit"><div class="canvaswrap"><canvas id="game" aria-label="Three-dimensional cockpit maze racing game" tabindex="0"></canvas><div class="message" id="message" role="status"></div><div class="overlay" id="overlay"><div class="intro"><div class="eyebrow" id="introTag">Arcade pursuit racing</div><h2 id="introTitle">OWN THE<br>CIRCUIT.</h2><p id="introText">Race through escape tunnels, grab bonus fruit and charge up MEGA mode. Hold the accelerator to drive; release to stop.</p><div class="trackPicker"><label for="mapSelect">CIRCUIT</label><select id="mapSelect"><option value="labyrinth" selected>Neon Labyrinth</option><option value="switchbacks">The Switchbacks</option><option value="retro">Retro Ring</option></select></div><button class="primary" id="start">START ENGINE</button><small id="introHint">Hold accelerate or boost · Slide steering toggle to queue a turn</small></div></div></div><aside class="navPane" aria-label="Live overhead map"><canvas id="navMap" aria-label="Follow map, north up. Tap to switch between zoomed and whole-maze views." title="Tap to zoom out or back in"></canvas></aside></div><div class="legend"><span><i class="dot"></i>Charge +10</span><span><i class="dot powerdot"></i>Mega charge +100</span><span><i class="dot" style="background:#ff829d"></i>Bonus fruit · round bonus</span><span><i class="dot enemy"></i>Pursuit car</span><span><i class="dot exit"></i>Starting bay</span></div></div>
 <div class="touch"><div class="cluster"><button id="steer" class="steer" type="button" aria-label="Steering toggle. Slide left or right; tap center to cancel a queued turn" title="Slide left or right; tap center to cancel"><span class="steerRail"></span><span class="steerLeft" aria-hidden="true">◀</span><span class="steerRight" aria-hidden="true">▶</span><span class="steerKnob" aria-hidden="true"><i></i><i></i><i></i></span></button><button data-key="ArrowDown" aria-label="Turn around" title="Queue U-turn">↶</button></div><div class="pedals"><button id="accelerate" type="button" data-key="Space" aria-pressed="false" aria-label="Hold to accelerate; release to brake">ACCELERATE</button><button id="boostPedal" type="button" data-key="ShiftLeft" aria-pressed="false">⚡ BOOST</button></div></div>
-<div class="mobileStats"><span>Score <b id="mScore">0</b></span><span id="mLives">●●●</span><span id="mCharges">0/183</span><span id="mTrack">Switchbacks</span><span>R<span id="mRound">1</span></span></div>
+<div class="mobileStats"><span class="mobileScore"><span>SCORE</span> <b id="mScore">0</b></span><span class="mobileBest">BEST <b id="mBest">0</b></span><span id="mLives">●●●</span><span id="mCharges">0/183</span><span id="mTrack">Switchbacks</span><span>R<span id="mRound">1</span></span></div>
 <div class="footer">Keyboard: hold Space, W or ↑ to accelerate. Press A / D or ← / → to queue a turn; C cancels. Tap the map or press M to change zoom.</div></section>
 <aside class="hud"><div class="card"><div class="label">Score</div><div class="score" id="score">00000</div><div class="row-between"><span class="label">Best</span><strong id="best">0</strong></div><div class="split"><div><div class="label">Round</div><div class="val" id="round">01</div></div><div><div class="label">Lives</div><div class="lives" id="lives">●●●</div></div></div><div class="row-between" style="margin-top:14px"><span class="label">Charges</span><strong id="charges">0 / 0</strong></div><div class="progress"><i id="progress"></i></div></div>
 <div class="card"><div class="label">Speed</div><div class="speed"><span id="speed">0</span> <small>KM/H</small></div><div class="gauge"><i id="speedBar"></i></div><div class="row-between"><span class="label">Nitro</span><strong id="nitro">100%</strong></div><div class="progress" style="margin-bottom:14px"><i id="nitroBar" style="background:#55d4ff"></i></div><div class="row-between"><span class="label">Overdrive</span><span class="power" id="power">OFFLINE</span></div></div>
@@ -219,10 +232,10 @@ function setCircuit(id){
   $('trackName').textContent=c.num+'  '+c.name.toUpperCase();$('mTrack').textContent=c.short;$('mapSelect').value=id;resize();resizeNav();return true;
 }
 const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a)), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), hypot=Math.hypot;
-const key=new Set(),pedalInputs=new Map();let player, opponents, dots, total, score=0,best=0,lives=3,round=1,state='ready',boost=100,power=0,grace=0,clock=0,particles=[],skids=[],notice=0,combo=0,queued=null,view='chase',megaScale=1,warpFlash=0,fruit=null,fruitIndex=0,nextFruitAt=12;
+const key=new Set(),pedalInputs=new Map();let player, opponents, dots, total, score=0,best=0,lives=3,round=1,state='ready',boost=100,power=0,grace=0,clock=0,particles=[],skids=[],notice=0,combo=0,queued=null,view='chase',megaScale=1,warpFlash=0,fruit=null,nextFruitAt=12;
 try{best=Number(localStorage.getItem('pac-racer-best'))||0}catch{}
 function resetCars(){player={...spawn,speed:0,vx:0,vy:0};opponents=rivals.map((r,i)=>({...r,x:r.x+.5,y:r.y+.5,a:0,prev:null,target:null,dormant:0,delay:1.8+i*1.25}));grace=4;power=0;megaScale=1;warpFlash=0;boost=100;queued=null;clearDriveInputs();releaseSteer();newGuide();threats=[];}
-function initRound(){dots=new Map(nodes.filter(n=>!(n.x===Math.floor(spawn.x)&&n.y===Math.floor(spawn.y))).map(n=>[n.x+','+n.y,{x:n.x+.5,y:n.y+.5,power:powerCells.has(n.x+','+n.y)}]));total=dots.size;particles=[];skids=[];fruit=null;fruitIndex=0;nextFruitAt=9;resetCars();clock=0;}
+function initRound(){dots=new Map(nodes.filter(n=>!(n.x===Math.floor(spawn.x)&&n.y===Math.floor(spawn.y))).map(n=>[n.x+','+n.y,{x:n.x+.5,y:n.y+.5,power:powerCells.has(n.x+','+n.y)}]));total=dots.size;particles=[];skids=[];fruit=null;nextFruitAt=9;resetCars();clock=0;}
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('pac-racer-best',String(best))}catch{}}}
 let overlayAction='START ENGINE';
 function showOverlay(tag,title,desc,button,hint){overlayAction=button;$('mapSelect').value=circuitId;$('introTag').textContent=tag;$('introTitle').textContent=title;$('introText').textContent=desc;$('start').textContent=button;$('introHint').textContent=hint;$('overlay').hidden=false;}
@@ -428,6 +441,11 @@ const FRUITS=[
   {name:'Orange',value:500,type:'orange',color:'#ffa73e'},
   {name:'Green apple',value:700,type:'apple',color:'#8ddd54'}
 ];
+// Bonus fruit advances with the round, retaining one type per circuit clear.
+function fruitForRound(r){
+  const level=Math.max(0,r-1),base=FRUITS[level%FRUITS.length];
+  return {...base,value:base.value+800*Math.floor(level/FRUITS.length)};
+}
 function spawnFruit(){
   const map=distanceMap(Math.floor(player.x),Math.floor(player.y));
   let candidates=nodes.filter(n=>{const d=map[n.y*W+n.x];return d>=4&&d<=9&&!powerCells.has(n.x+','+n.y)&&!tunnelAt(n.x,n.y)&&neighbors(n.x,n.y).length>=2});
@@ -435,7 +453,7 @@ function spawnFruit(){
   if(!candidates.length){nextFruitAt=clock+5;return;}
   // Prefer nearby junctions and an unoccupied stretch, but don't force a single route.
   candidates.sort((a,b)=>Math.abs(map[a.y*W+a.x]-6)-Math.abs(map[b.y*W+b.x]-6));
-  let loc=candidates[Math.floor(Math.random()*Math.min(7,candidates.length))],f=FRUITS[fruitIndex++%FRUITS.length];
+  let loc=candidates[Math.floor(Math.random()*Math.min(7,candidates.length))],f=fruitForRound(round);
   fruit={...f,x:loc.x+.5,y:loc.y+.5,expires:clock+22,routeCell:null};
   audioFx('fruitAppear');
 }
@@ -966,7 +984,7 @@ function arcadeFX(now,statusY=8){
 function draw(now){if(view==='overhead'){drawOverhead(now);const statusY=junctionHUD();warningHUD();arcadeFX(now,statusY);}else{drawPerspective(now,view==='chase');drawNavMap(now);}}
 
 $('sound').onclick=toggleSound;$('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));
-function updateHUD(){if(state!=='playing'&&steerPointer!==null)releaseSteer();steerFeedback();threats=threatScan();proximityPing();let n=total-dots.size;$('mScore').textContent=score;$('mLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives);$('mCharges').textContent=n+'/'+total;$('mRound').textContent=round;document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key,q={ArrowLeft:-1,ArrowRight:1,ArrowDown:2}[k];b.classList.toggle('active',q!==undefined?queued===q:held(k));});$('score').textContent=String(score).padStart(5,'0');$('best').textContent=best.toLocaleString();$('round').textContent=String(round).padStart(2,'0');$('lives').innerHTML='●'.repeat(lives)+'<span class="mutedlife">'+ '●'.repeat(3-lives)+'</span>';$('charges').textContent=n+' / '+total;$('progress').style.width=(n/total*100)+'%';$('speed').textContent=Math.round(Math.abs(player.speed)*31);$('speedBar').style.width=Math.min(100,Math.abs(player.speed)/6.25*100)+'%';$('nitro').textContent=Math.round(boost)+'%';$('nitroBar').style.width=boost+'%';$('power').textContent=power>0?'MEGA '+power.toFixed(1)+'s': 'OFFLINE';}
+function updateHUD(){if(state!=='playing'&&steerPointer!==null)releaseSteer();steerFeedback();threats=threatScan();proximityPing();let n=total-dots.size;$('mScore').textContent=score.toLocaleString();$('mBest').textContent=best.toLocaleString();$('mLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives);$('mCharges').textContent=n+'/'+total;$('mRound').textContent=round;document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key,q={ArrowLeft:-1,ArrowRight:1,ArrowDown:2}[k];b.classList.toggle('active',q!==undefined?queued===q:held(k));});$('score').textContent=String(score).padStart(5,'0');$('best').textContent=best.toLocaleString();$('round').textContent=String(round).padStart(2,'0');$('lives').innerHTML='●'.repeat(lives)+'<span class="mutedlife">'+ '●'.repeat(3-lives)+'</span>';$('charges').textContent=n+' / '+total;$('progress').style.width=(n/total*100)+'%';$('speed').textContent=Math.round(Math.abs(player.speed)*31);$('speedBar').style.width=Math.min(100,Math.abs(player.speed)/6.25*100)+'%';$('nitro').textContent=Math.round(boost)+'%';$('nitroBar').style.width=boost+'%';$('power').textContent=power>0?'MEGA '+power.toFixed(1)+'s': 'OFFLINE';}
 setCircuit(circuitId);initRound();updateHUD();
 let last=performance.now(),acc=0,lastHud=0;function frame(ts){let elapsed=Math.min(.065,(ts-last)/1000);last=ts;acc+=elapsed;while(acc>=1/120){update(1/120);acc-=1/120;}draw(ts/1000);if(ts-lastHud>70){updateHUD();lastHud=ts;}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
