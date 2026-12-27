@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PAC-RACER · Neon Circuit</title>
+<meta name="theme-color" content="#080c16"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PAC-RACER">
+<link rel="manifest" href="./manifest.webmanifest">
 <style>
 :root{color-scheme:dark;--bg:#080c16;--panel:#101927;--line:#26364a;--muted:#97a9bf;--yellow:#ffce42;--cyan:#5edaff;font-family:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 35% 0%,#162c47 0,#080c16 58%);color:#edf5ff}button,select{font:inherit;color:inherit}button{cursor:pointer;border:1px solid #344962;background:#162438;border-radius:9px;padding:10px 13px;font-weight:700;transition:.14s}button:hover{background:#263b55;border-color:#6acff8}button:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}button.primary{background:#ffce42;color:#171508;border-color:#ffce42}button.primary:hover{background:#ffe07c}
@@ -20,10 +24,40 @@ html,body{height:100%;overflow:hidden}.shell{max-width:none;padding:5px max(7px,
 .mobileVersion{display:none;font-style:normal;font-size:10px;letter-spacing:0;color:#9ab1c6;margin-left:6px}@media(max-width:1050px) and (orientation:landscape){.mobileVersion{display:inline}} .trackPicker{display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0 2px;color:#b6cddd}.trackPicker label{font-size:10px;font-weight:800;letter-spacing:1px}.trackPicker select{background:#152333;border:1px solid #49677f;border-radius:6px;padding:7px 9px;font-size:13px;color:#eef5ff}.intro{max-height:100%;overflow:auto}
 @media(max-width:1050px) and (orientation:landscape){.trackPicker{margin:3px 0 0}.trackPicker select{font-size:11px;padding:4px 6px}.intro h2{font-size:22px;margin:2px 0}.intro p{margin:4px 0}.intro small{margin:3px 0}.intro{padding:7px 13px}}
 @media(max-width:600px) and (orientation:portrait){.trackPicker{margin:4px 0}.trackPicker select{font-size:11px;padding:4px 6px}.touch .pedals button:first-child{font-size:9px;padding:6px}}
+
+/* Fit the actual visible viewport in landscape, including during browser chrome changes. */
+.versionLabel{display:block;color:#a9bed3;font-size:10px;font-weight:700;letter-spacing:.4px;line-height:1;margin:3px 0 0 2px}
+#fullscreen{font-size:18px;line-height:1;min-width:34px}
+html.game-fit,html.game-fit body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#080c16}
+html.game-fit .shell{position:fixed;top:var(--visible-top,0px);left:var(--visible-left,0px);width:var(--visible-width,100vw);height:var(--visible-height,100dvh);max-width:none;margin:0;display:flex;flex-direction:column;gap:3px;padding:max(3px,env(safe-area-inset-top)) max(5px,env(safe-area-inset-right)) 0 max(5px,env(safe-area-inset-left));overflow:hidden}
+html.game-fit header{margin:0;flex:none;height:36px;gap:4px}
+html.game-fit .brand{gap:5px}html.game-fit .brand .mark{width:28px;height:28px;font-size:14px;flex:none}
+html.game-fit .brand h1{font-size:21px;letter-spacing:-1px;white-space:nowrap}
+html.game-fit .versionLabel{font-size:9px;margin-top:2px}
+html.game-fit .topactions{gap:4px}html.game-fit .topactions button{padding:5px 8px;font-size:11px;white-space:nowrap}
+html.game-fit #fullscreen{font-size:17px;min-width:31px;padding:4px 6px}
+html.game-fit .layout{display:block;flex:1;min-height:0}
+html.game-fit .layout>section{display:flex;flex-direction:column;height:100%;min-height:0}
+html.game-fit .track{display:flex;flex:1;min-height:0;flex-direction:column;border-radius:6px}
+html.game-fit .tracktop,html.game-fit .legend,html.game-fit .hud,html.game-fit .footer{display:none}
+html.game-fit .canvaswrap{flex:1;min-height:0}
+html.game-fit canvas{width:100%;height:100%;aspect-ratio:auto}
+html.game-fit .mobileStats{order:1;display:flex;justify-content:space-between;flex:none;color:#a7bacb;font-size:10px;line-height:12px;margin:0;padding:2px 5px 0}
+html.game-fit .mobileStats b,html.game-fit #mLives{color:#ffce42}
+html.game-fit .touch{order:2;flex:none;margin:2px 0 0;gap:6px;padding:0 0 max(2px,env(safe-area-inset-bottom));background:#080c16;justify-content:space-between}
+html.game-fit .touch button{min-height:47px;min-width:65px;padding:4px 10px}
+html.game-fit .touch .pedals button{min-width:90px}
+html.game-fit .intro{padding:7px 13px;max-width:400px}
+html.game-fit .intro h2{font-size:22px;margin:2px 0}
+html.game-fit .intro p{font-size:12px;margin:4px 0}
+html.game-fit .intro small{margin:3px 0;font-size:10px}
+html.game-fit .intro button{margin:4px 0 0;padding:7px;font-size:13px}
+@media(max-width:600px){.versionLabel{font-size:9px}.topactions{gap:3px}#fullscreen{min-width:24px;padding:6px 4px;font-size:15px}}
+@media(max-height:320px) and (orientation:landscape){html.game-fit header{height:30px}html.game-fit .brand h1{font-size:18px}html.game-fit .brand .mark{width:25px;height:25px}html.game-fit .touch button{min-height:42px}}
 </style>
 </head>
 <body><main class="shell">
-<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span><small class="mobileVersion">0.5</small></h1><p>Neon Circuit · Prototype 0.5</p></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button></div></header>
+<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span></h1><small class="versionLabel">v0.5.1</small></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button><button id="fullscreen" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false">⛶</button></div></header>
 <div class="layout"><section><div class="track"><div class="tracktop"><div id="trackName"><b>01</b> &nbsp; THE SWITCHBACKS</div><div class="live" id="trackStatus">Ready to race</div></div><div class="canvaswrap"><canvas id="game" aria-label="Three-dimensional cockpit maze racing game" tabindex="0"></canvas><div class="message" id="message" role="status"></div><div class="overlay" id="overlay"><div class="intro"><div class="eyebrow" id="introTag">Arcade pursuit racing</div><h2 id="introTitle">OWN THE<br>CIRCUIT.</h2><p id="introText">Hold the accelerator to drive, release to stop. Select your turns before the junction and watch the radar for approaching rivals.</p><div class="trackPicker"><label for="mapSelect">CIRCUIT</label><select id="mapSelect"><option value="switchbacks">The Switchbacks</option><option value="retro">Retro Ring</option></select></div><button class="primary" id="start">START ENGINE</button><small id="introHint">Hold accelerate or boost · Tap left/right to queue a turn</small></div></div></div><div class="legend"><span><i class="dot"></i>Charge +10</span><span><i class="dot powerdot"></i>Overdrive +100</span><span><i class="dot enemy"></i>Pursuit car</span><span><i class="dot exit"></i>Starting bay</span></div></div>
 <div class="touch"><div class="cluster"><button data-key="ArrowLeft" aria-label="Queue left turn">◀ <small>LEFT</small></button><button data-key="ArrowRight" aria-label="Queue right turn"><small>RIGHT</small> ▶</button><button data-key="ArrowDown" aria-label="Turn around" title="Queue U-turn">↶</button></div><div class="pedals"><button data-key="Space" aria-label="Hold to accelerate; release to brake">ACCELERATE</button><button data-key="ShiftLeft">⚡ BOOST</button></div></div>
 <div class="mobileStats"><span>Score <b id="mScore">0</b></span><span id="mLives">●●●</span><span id="mCharges">0/183</span><span id="mTrack">Switchbacks</span><span>R<span id="mRound">1</span></span></div>
@@ -34,6 +68,51 @@ html,body{height:100%;overflow:hidden}.shell{max-width:none;padding:5px max(7px,
 <script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d'),W=25,H=17;
+// Fullscreen is user-initiated. The active visual viewport is more reliable than
+// a fixed vh height when phone browser navigation bars change size.
+const fullscreenButton=$('fullscreen'), page=document.documentElement;
+const fullscreenActive=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+const standalone=()=>Boolean(window.navigator.standalone||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches));
+const landscapeQuery=window.matchMedia('(max-width:1050px) and (orientation:landscape), (pointer:coarse) and (orientation:landscape)');
+function syncViewport(){
+  const v=window.visualViewport, fit=landscapeQuery.matches||fullscreenActive();
+  page.classList.toggle('game-fit',fit);
+  if(fit){
+    page.style.setProperty('--visible-width',Math.floor(v?v.width:window.innerWidth)+'px');
+    page.style.setProperty('--visible-height',Math.floor(v?v.height:window.innerHeight)+'px');
+    page.style.setProperty('--visible-left',(v?v.offsetLeft:0)+'px');
+    page.style.setProperty('--visible-top',(v?v.offsetTop:0)+'px');
+  }
+  const active=fullscreenActive();
+  fullscreenButton.setAttribute('aria-pressed',String(active));
+  fullscreenButton.setAttribute('aria-label',active?'Exit fullscreen':'Enter fullscreen');
+  fullscreenButton.title=active?'Exit fullscreen':standalone()?'Playing as a home-screen app':'Enter fullscreen';
+}
+function fullscreenHelp(){
+  if(standalone()){window.alert('PAC-RACER is already running as a home-screen app.');return}
+  window.alert('Full screen is not available in this browser. For a cleaner game view, open PAC-RACER in your mobile browser, use Share or its menu, then choose Add to Home Screen or Install app. Launch from that icon.');
+}
+fullscreenButton.onclick=async()=>{
+  try{
+    if(fullscreenActive()){
+      const exit=document.exitFullscreen||document.webkitExitFullscreen;
+      if(exit)await exit.call(document);
+    }else{
+      const enter=page.requestFullscreen||page.webkitRequestFullscreen;
+      if(!enter){fullscreenHelp();return}
+      await enter.call(page);
+    }
+  }catch(e){fullscreenHelp()}
+  syncViewport();
+};
+window.addEventListener('resize',syncViewport);
+window.addEventListener('orientationchange',syncViewport);
+document.addEventListener('fullscreenchange',syncViewport);
+document.addEventListener('webkitfullscreenchange',syncViewport);
+if(window.visualViewport){window.visualViewport.addEventListener('resize',syncViewport);window.visualViewport.addEventListener('scroll',syncViewport)}
+if(landscapeQuery.addEventListener)landscapeQuery.addEventListener('change',syncViewport);
+syncViewport();
+
 const grid=Array.from({length:H},()=>Array(W).fill(0));
 function road(x1,y1,x2,y2){if(x1!==x2&&y1!==y2)throw Error('Nonorthogonal road');for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++)for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)grid[y][x]=1;}
 // Two original circuits. Retro Ring is a symmetric design made for this racer.
