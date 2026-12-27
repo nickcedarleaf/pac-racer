@@ -10,60 +10,81 @@
 @media(max-width:600px){canvas{aspect-ratio:1.42}.shell{padding:9px}.brand{gap:9px}.mark{width:37px;height:37px;font-size:19px}.brand p{font-size:9px;letter-spacing:1px}.topactions button{font-size:11px;padding:8px}.layout{gap:8px}.hud{grid-template-columns:1fr 1fr}.card.controls{grid-column:1/-1}.legend{gap:8px;padding:8px;font-size:10px}.tracktop{padding:8px;font-size:10px}.overlay .intro{padding:14px}.intro p{margin:7px 0;font-size:12px}.intro small{font-size:10px;margin-top:7px}.intro h2{font-size:27px;margin:6px 0}.intro button{padding:8px;font-size:13px;margin:4px 0 0}.footer{font-size:10px}.touch{display:flex}.split{padding-top:8px;margin-top:8px}.speed{font-size:28px}}
 @media(pointer:coarse){.touch{display:flex}}
 /* Mobile cockpit layout: no scroll needed to reach the driving controls in landscape. */
-.touch{display:flex;margin-top:8px;gap:8px}.touch .cluster{display:flex;gap:7px}.touch .pedals{display:flex;gap:7px}.touch button{min-height:54px;min-width:62px;padding:8px 15px;background:#233b52;font-size:22px}.touch button small{font-size:11px;vertical-align:middle}.touch .pedals button{font-size:13px;min-width:78px}.touch .pedals button:first-child{background:#52303b}.touch .pedals button:last-child{background:#21546e;color:#a4f1ff}.touch button.active{background:#f4ca47;color:#111b27;border-color:#ffe482}.touch button:active{filter:brightness(1.4)}.mobileStats{display:none}.touch button{touch-action:none;-webkit-user-select:none;user-select:none}
+.touch{display:flex;margin-top:8px;gap:8px}.touch .cluster{display:flex;gap:7px}.touch .pedals{display:flex;gap:7px}.touch button{min-height:54px;min-width:62px;padding:8px 15px;background:#233b52;font-size:22px}.touch button small{font-size:11px;vertical-align:middle}.touch .pedals button{font-size:13px;min-width:78px}.touch .pedals button:first-child{background:#17624c;color:#d0ffed;border-color:#25846a}.touch .pedals button:first-child.active{background:#79f4bd;color:#0a2a21;border-color:#d3ffe6}.touch .pedals button:last-child{background:#21546e;color:#a4f1ff}.touch button.active{background:#f4ca47;color:#111b27;border-color:#ffe482}.touch button:active{filter:brightness(1.4)}.mobileStats{display:none}.touch button{touch-action:none;-webkit-user-select:none;user-select:none}
 @media (max-width:1050px) and (orientation:landscape), (pointer:coarse) and (orientation:landscape){
 html,body{height:100%;overflow:hidden}.shell{max-width:none;padding:5px max(7px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));height:100dvh;display:flex;flex-direction:column;gap:4px}header{margin:0;flex:none;height:34px}.brand{gap:6px}.brand h1{font-size:24px}.brand .mark{width:28px;height:28px;font-size:14px}.brand p{display:none}.topactions{gap:5px}.topactions button{padding:5px 9px;font-size:11px}.layout{display:block;flex:1;min-height:0}.layout>section{display:flex;flex-direction:column;height:100%;min-height:0}.track{display:flex;flex-direction:column;flex:1;min-height:0;border-radius:8px}.tracktop,.legend,.hud,.footer{display:none}.canvaswrap{flex:1;min-height:0}canvas{width:100%;height:100%;aspect-ratio:auto}.touch{flex:none;margin:4px 0 0;justify-content:space-between}.touch button{min-height:47px;min-width:75px;padding:4px 12px}.touch .pedals button{min-width:92px}.mobileStats{display:flex;justify-content:space-between;color:#a7bacb;font-size:10px;padding:2px 6px}.mobileStats b,#mLives{color:#ffce42}.intro{padding:10px 16px;max-width:400px}.intro h2{font-size:26px;margin:4px 0}.intro p{font-size:12px;margin:6px 0}.intro small{margin:5px 0;font-size:10px}.intro button{margin:4px 0 0;padding:7px;font-size:13px}
 }
 @media(max-width:600px) and (orientation:portrait){.touch button{min-width:44px;padding:6px}.touch .pedals button{min-width:58px;font-size:10px}.touch button small{font-size:9px}.touch .cluster,.touch .pedals{gap:4px}.mobileStats{display:flex;justify-content:space-between;font-size:11px;margin-top:7px;color:#a9c4da}}
  .message{top:auto;bottom:8px;max-width:94%;white-space:normal;text-align:center}
 @media(max-width:600px) and (orientation:portrait){header{gap:4px}.brand h1{font-size:19px}.brand .mark{display:none}.brand p{display:none}.topactions{gap:3px}.topactions button{padding:7px 5px;font-size:10px}}
-.mobileVersion{display:none;font-style:normal;font-size:10px;letter-spacing:0;color:#9ab1c6;margin-left:6px}@media(max-width:1050px) and (orientation:landscape){.mobileVersion{display:inline}}</style>
+.mobileVersion{display:none;font-style:normal;font-size:10px;letter-spacing:0;color:#9ab1c6;margin-left:6px}@media(max-width:1050px) and (orientation:landscape){.mobileVersion{display:inline}} .trackPicker{display:flex;align-items:center;justify-content:center;gap:8px;margin:9px 0 2px;color:#b6cddd}.trackPicker label{font-size:10px;font-weight:800;letter-spacing:1px}.trackPicker select{background:#152333;border:1px solid #49677f;border-radius:6px;padding:7px 9px;font-size:13px;color:#eef5ff}.intro{max-height:100%;overflow:auto}
+@media(max-width:1050px) and (orientation:landscape){.trackPicker{margin:3px 0 0}.trackPicker select{font-size:11px;padding:4px 6px}.intro h2{font-size:22px;margin:2px 0}.intro p{margin:4px 0}.intro small{margin:3px 0}.intro{padding:7px 13px}}
+@media(max-width:600px) and (orientation:portrait){.trackPicker{margin:4px 0}.trackPicker select{font-size:11px;padding:4px 6px}.touch .pedals button:first-child{font-size:9px;padding:6px}}
+</style>
 </head>
 <body><main class="shell">
-<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span><small class="mobileVersion">0.4</small></h1><p>Neon Circuit · Prototype 0.4</p></div></div><div class="topactions"><button id="camera" title="Switch camera (V)" aria-label="Switch camera, currently chase">Chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button></div></header>
-<div class="layout"><section><div class="track"><div class="tracktop"><div><b>01</b> &nbsp; THE SWITCHBACKS</div><div class="live" id="trackStatus">Ready to race</div></div><div class="canvaswrap"><canvas id="game" aria-label="Three-dimensional cockpit maze racing game" tabindex="0"></canvas><div class="message" id="message" role="status"></div><div class="overlay" id="overlay"><div class="intro"><div class="eyebrow" id="introTag">Arcade pursuit racing</div><h2 id="introTitle">OWN THE<br>CIRCUIT.</h2><p id="introText">Your round racer follows the lane. Use the junction arrows to choose turns and watch the radar for approaching rivals.</p><button class="primary" id="start">START ENGINE</button><small id="introHint">Tap left/right to queue a turn · Hold brake or boost</small></div></div></div><div class="legend"><span><i class="dot"></i>Charge +10</span><span><i class="dot powerdot"></i>Overdrive +100</span><span><i class="dot enemy"></i>Pursuit car</span><span><i class="dot exit"></i>Starting bay</span></div></div>
-<div class="touch"><div class="cluster"><button data-key="ArrowLeft" aria-label="Queue left turn">◀ <small>LEFT</small></button><button data-key="ArrowRight" aria-label="Queue right turn"><small>RIGHT</small> ▶</button><button data-key="ArrowDown" aria-label="Turn around" title="Queue U-turn">↶</button></div><div class="pedals"><button data-key="Space">BRAKE</button><button data-key="ShiftLeft">⚡ BOOST</button></div></div>
-<div class="mobileStats"><span>Score <b id="mScore">0</b></span><span id="mLives">●●●</span><span id="mCharges">0/183</span><span>R<span id="mRound">1</span></span></div>
-<div class="footer">Auto-drive follows the lane and slows into turns. Tap a turn early; at a junction with no straight road, the car chooses an available exit.  A collision costs a life unless overdrive is active.</div></section>
+<header><div class="brand"><div class="mark">PR</div><div><h1>PAC<span>–RACER</span><small class="mobileVersion">0.5</small></h1><p>Neon Circuit · Prototype 0.5</p></div></div><div class="topactions"><button id="camera" title="Cycle rear chase, cockpit, overhead (V)" aria-label="Switch camera, currently rear chase">Rear chase</button><button id="sound" aria-pressed="true">Sound on</button><button id="pause">Pause</button><button id="restart">Restart</button></div></header>
+<div class="layout"><section><div class="track"><div class="tracktop"><div id="trackName"><b>01</b> &nbsp; THE SWITCHBACKS</div><div class="live" id="trackStatus">Ready to race</div></div><div class="canvaswrap"><canvas id="game" aria-label="Three-dimensional cockpit maze racing game" tabindex="0"></canvas><div class="message" id="message" role="status"></div><div class="overlay" id="overlay"><div class="intro"><div class="eyebrow" id="introTag">Arcade pursuit racing</div><h2 id="introTitle">OWN THE<br>CIRCUIT.</h2><p id="introText">Hold the accelerator to drive, release to stop. Select your turns before the junction and watch the radar for approaching rivals.</p><div class="trackPicker"><label for="mapSelect">CIRCUIT</label><select id="mapSelect"><option value="switchbacks">The Switchbacks</option><option value="retro">Retro Ring</option></select></div><button class="primary" id="start">START ENGINE</button><small id="introHint">Hold accelerate or boost · Tap left/right to queue a turn</small></div></div></div><div class="legend"><span><i class="dot"></i>Charge +10</span><span><i class="dot powerdot"></i>Overdrive +100</span><span><i class="dot enemy"></i>Pursuit car</span><span><i class="dot exit"></i>Starting bay</span></div></div>
+<div class="touch"><div class="cluster"><button data-key="ArrowLeft" aria-label="Queue left turn">◀ <small>LEFT</small></button><button data-key="ArrowRight" aria-label="Queue right turn"><small>RIGHT</small> ▶</button><button data-key="ArrowDown" aria-label="Turn around" title="Queue U-turn">↶</button></div><div class="pedals"><button data-key="Space" aria-label="Hold to accelerate; release to brake">ACCELERATE</button><button data-key="ShiftLeft">⚡ BOOST</button></div></div>
+<div class="mobileStats"><span>Score <b id="mScore">0</b></span><span id="mLives">●●●</span><span id="mCharges">0/183</span><span id="mTrack">Switchbacks</span><span>R<span id="mRound">1</span></span></div>
+<div class="footer">Hold accelerate (or boost) to drive; release to brake. Tap a turn early. Lane guidance slows the car around corners and chooses an available exit when necessary.</div></section>
 <aside class="hud"><div class="card"><div class="label">Score</div><div class="score" id="score">00000</div><div class="row-between"><span class="label">Best</span><strong id="best">0</strong></div><div class="split"><div><div class="label">Round</div><div class="val" id="round">01</div></div><div><div class="label">Lives</div><div class="lives" id="lives">●●●</div></div></div><div class="row-between" style="margin-top:14px"><span class="label">Charges</span><strong id="charges">0 / 0</strong></div><div class="progress"><i id="progress"></i></div></div>
 <div class="card"><div class="label">Speed</div><div class="speed"><span id="speed">0</span> <small>KM/H</small></div><div class="gauge"><i id="speedBar"></i></div><div class="row-between"><span class="label">Nitro</span><strong id="nitro">100%</strong></div><div class="progress" style="margin-bottom:14px"><i id="nitroBar" style="background:#55d4ff"></i></div><div class="row-between"><span class="label">Overdrive</span><span class="power" id="power">OFFLINE</span></div></div>
-<div class="card controls"><h3>Driving controls</h3><div id="keys"><div class="keyrow"><span><kbd>←</kbd> <kbd>→</kbd></span>Queue left / right</div><div class="keyrow"><span><kbd>↓</kbd></span>Queue U-turn</div><div class="keyrow"><span><kbd>↑</kbd></span>Cancel queued turn</div></div><div class="keyrow"><span><kbd>Space</kbd></span>Hold brake</div><div class="keyrow"><span><kbd>Shift</kbd></span>Hold boost</div><div class="keyrow"><span><kbd>P</kbd></span>Pause</div><div class="keyrow"><span><kbd>V</kbd></span>Switch camera</div></div></aside></div></main>
+<div class="card controls"><h3>Driving controls</h3><div id="keys"><div class="keyrow"><span><kbd>←</kbd> <kbd>→</kbd></span>Queue left / right</div><div class="keyrow"><span><kbd>↓</kbd></span>Queue U-turn</div><div class="keyrow"><span><kbd>C</kbd></span>Cancel queued turn</div></div><div class="keyrow"><span><kbd>Space</kbd> <kbd>↑</kbd></span>Hold to accelerate</div><div class="keyrow"><span><kbd>Shift</kbd></span>Hold to drive with boost</div><div class="keyrow"><span><kbd>P</kbd></span>Pause</div><div class="keyrow"><span><kbd>V</kbd></span>Switch camera</div></div></aside></div></main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), canvas=$('game'),ctx=canvas.getContext('2d'),W=25,H=17;
 const grid=Array.from({length:H},()=>Array(W).fill(0));
 function road(x1,y1,x2,y2){if(x1!==x2&&y1!==y2)throw Error('Nonorthogonal road');for(let y=Math.min(y1,y2);y<=Math.max(y1,y2);y++)for(let x=Math.min(x1,x2);x<=Math.max(x1,x2);x++)grid[y][x]=1;}
-// Original asymmetric switchback circuit, with perimeter loops and interior cross-links.
-[[1,1,23,1],[1,1,1,15],[23,1,23,15],[1,15,23,15],
-[1,5,9,5],[5,1,5,5],[9,1,9,8],[1,8,13,8],[4,8,4,12],[1,12,9,12],
-[9,8,9,15],[13,1,13,5],[9,5,19,5],[17,1,17,5],[19,5,19,10],
-[13,5,13,12],[13,12,23,12],[17,8,23,8],[17,8,17,15],[13,8,17,8],
-[9,12,13,12],[21,12,21,15],[5,12,5,15],[13,12,13,15],[23,4,21,4],[21,4,21,1],
-[1,3,3,3],[3,3,3,5],[19,10,23,10]].forEach(s=>road(...s));
+// Two original circuits. Retro Ring is a symmetric design made for this racer.
+const circuits={
+  switchbacks:{name:'The Switchbacks',short:'Switchbacks',num:'01',spawn:{x:13.5,y:14.5,a:-Math.PI/2},powers:['1,5','23,8','5,15','17,1'],roads:[
+    [1,1,23,1],[1,1,1,15],[23,1,23,15],[1,15,23,15],
+    [1,5,9,5],[5,1,5,5],[9,1,9,8],[1,8,13,8],[4,8,4,12],[1,12,9,12],
+    [9,8,9,15],[13,1,13,5],[9,5,19,5],[17,1,17,5],[19,5,19,10],
+    [13,5,13,12],[13,12,23,12],[17,8,23,8],[17,8,17,15],[13,8,17,8],
+    [9,12,13,12],[21,12,21,15],[5,12,5,15],[13,12,13,15],[23,4,21,4],[21,4,21,1],
+    [1,3,3,3],[3,3,3,5],[19,10,23,10]]},
+  retro:{name:'Retro Ring',short:'Retro Ring',num:'02',spawn:{x:12.5,y:14.5,a:-Math.PI/2},powers:['4,4','20,4','4,12','20,12'],roads:[
+    [1,1,23,1],[1,1,1,15],[23,1,23,15],[1,15,23,15],
+    [1,4,23,4],[1,12,23,12],[6,1,6,4],[12,1,12,4],[18,1,18,4],
+    [6,12,6,15],[12,12,12,15],[18,12,18,15],
+    [4,4,4,12],[20,4,20,12],[1,8,4,8],[20,8,23,8],
+    [4,6,20,6],[4,10,20,10],[9,4,9,12],[15,4,15,12],[9,8,15,8],[12,6,12,10]]}
+};
 const dirs=[[1,0],[0,1],[-1,0],[0,-1]], open=(x,y)=>x>=0&&x<W&&y>=0&&y<H&&grid[y][x]===1;
-const nodes=[];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(open(x,y))nodes.push({x,y});
-const spawn={x:13.5,y:14.5,a:-Math.PI/2}, rivals=[{name:'Viper',color:'#ff4d66',x:1,y:1},{name:'Comet',color:'#ff8dca',x:23,y:1},{name:'Ion',color:'#47dafa',x:23,y:15},{name:'Blaze',color:'#ff913f',x:1,y:15}];
-const powerCells=new Set(['1,5','23,8','5,15','17,1']);const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a)), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), hypot=Math.hypot;
+const nodes=[];let circuitId='switchbacks',spawn=circuits.switchbacks.spawn,powerCells=new Set();
+const rivals=[{name:'Viper',color:'#ff4d66',x:1,y:1},{name:'Comet',color:'#ff8dca',x:23,y:1},{name:'Ion',color:'#47dafa',x:23,y:15},{name:'Blaze',color:'#ff913f',x:1,y:15}];
+function setCircuit(id){
+  if(!Object.hasOwn(circuits,id))return false;
+  const c=circuits[id];circuitId=id;spawn=c.spawn;powerCells=new Set(c.powers);
+  for(let row of grid)row.fill(0);c.roads.forEach(r=>road(...r));nodes.length=0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(open(x,y))nodes.push({x,y});
+  $('trackName').textContent=c.num+'  '+c.name.toUpperCase();$('mTrack').textContent=c.short;$('mapSelect').value=id;return true;
+}
+const wrapAngle=a=>Math.atan2(Math.sin(a),Math.cos(a)), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), hypot=Math.hypot;
 const key=new Set();let player, opponents, dots, total, score=0,best=0,lives=3,round=1,state='ready',boost=100,power=0,grace=0,clock=0,particles=[],skids=[],notice=0,combo=0,queued=null,view='chase';
 try{best=Number(localStorage.getItem('pac-racer-best'))||0}catch{}
 function resetCars(){player={...spawn,speed:0,vx:0,vy:0};opponents=rivals.map((r,i)=>({...r,x:r.x+.5,y:r.y+.5,a:0,prev:null,target:null,dormant:0,delay:1.8+i*1.25}));grace=4;power=0;boost=100;queued=null;key.clear();newGuide();threats=[];}
-function initRound(){dots=new Map(nodes.filter(n=>!(n.x===13&&n.y===14)).map(n=>[n.x+','+n.y,{x:n.x+.5,y:n.y+.5,power:powerCells.has(n.x+','+n.y)}]));total=dots.size;particles=[];skids=[];resetCars();clock=0;}
+function initRound(){dots=new Map(nodes.filter(n=>!(n.x===Math.floor(spawn.x)&&n.y===Math.floor(spawn.y))).map(n=>[n.x+','+n.y,{x:n.x+.5,y:n.y+.5,power:powerCells.has(n.x+','+n.y)}]));total=dots.size;particles=[];skids=[];resetCars();clock=0;}
 function saveBest(){if(score>best){best=score;try{localStorage.setItem('pac-racer-best',String(best))}catch{}}}
-function showOverlay(tag,title,desc,button,hint){$('introTag').textContent=tag;$('introTitle').textContent=title;$('introText').textContent=desc;$('start').textContent=button;$('introHint').textContent=hint;$('overlay').hidden=false;}
+let overlayAction='START ENGINE';
+function showOverlay(tag,title,desc,button,hint){overlayAction=button;$('mapSelect').value=circuitId;$('introTag').textContent=tag;$('introTitle').textContent=title;$('introText').textContent=desc;$('start').textContent=button;$('introHint').textContent=hint;$('overlay').hidden=false;}
 function startNew(){score=0;lives=3;round=1;initRound();resume();}
-function resume(){unlockAudio();state='playing';$('overlay').hidden=true;$('pause').textContent='Pause';$('trackStatus').textContent='Live pursuit';key.clear();canvas.focus();}
-function pause(){if(state==='playing'){state='paused';key.clear();$('pause').textContent='Resume';$('trackStatus').textContent='Paused';showOverlay('Race paused','PIT STOP','Take a breather. Your position and score are saved until you resume.','RESUME RACE','Press P to resume');}else if(state==='paused')resume();}
+function resume(){$('mapSelect').value=circuitId;unlockAudio();state='playing';$('overlay').hidden=true;$('pause').textContent='Pause';$('trackStatus').textContent='Live pursuit';key.clear();canvas.focus();}
+function pause(){if(state==='playing'){state='paused';key.clear();player.speed=player.vx=player.vy=0;$('pause').textContent='Resume';$('trackStatus').textContent='Paused';showOverlay('Race paused','PIT STOP','Take a breather. Your position and score are saved until you resume.','RESUME RACE','Press P to resume');}else if(state==='paused')resume();}
 function announce(s){$('message').textContent=s;$('message').classList.add('show');notice=2;}
 function addScore(n){score+=n;saveBest();}
 function clearRound(){addScore(1000);state='clear';$('trackStatus').textContent='Circuit cleared';showOverlay('Round '+round+' complete','CIRCUIT CLEARED!','All charges collected.  +1,000 points!  The next round gets faster.','NEXT ROUND','Your score and remaining lives carry forward.');}
 function loseLife(){lives--;power=0;combo=0;if(lives<=0){state='over';$('trackStatus').textContent='Race finished';showOverlay('Final score · '+score.toLocaleString(),'RACE OVER','The pursuit cars caught you.  Try a different route and save an overdrive charge for a tight spot.','RACE AGAIN','Best score: '+best.toLocaleString());}else{resetCars();announce('CAR LOST · '+lives+' '+(lives===1?'life':'lives')+' left');}}
-$('start').onclick=()=>{if(state==='paused')resume();else if(state==='clear'){round++;initRound();resume();announce('ROUND '+round);}else startNew();};
+$('mapSelect').onchange=()=>{$('start').textContent=$('mapSelect').value!==circuitId?'START NEW RACE':overlayAction;};
+$('start').onclick=()=>{if($('mapSelect').value!==circuitId&&setCircuit($('mapSelect').value)){startNew();return;}if(state==='paused')resume();else if(state==='clear'){round++;initRound();resume();announce('ROUND '+round);}else startNew();};
 $('restart').onclick=startNew;$('pause').onclick=pause;
-const recognized=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyP','KeyV','Escape','Enter'];
+const recognized=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyP','KeyV','KeyC','Escape','Enter'];
 function down(k){if(state!=='playing')return;let already=key.has(k);key.add(k);if(already)return;
-let q={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,ArrowUp:0,KeyW:0}[k];
+let q={ArrowLeft:-1,KeyA:-1,ArrowRight:1,KeyD:1,ArrowDown:2,KeyS:2,KeyC:0}[k];
 if(q!==undefined){queued=q===0||queued===q?null:q;}}
-function toggleView(){let cameras=['chase','cockpit','overhead'];view=cameras[(cameras.indexOf(view)+1)%3];$('camera').textContent=view[0].toUpperCase()+view.slice(1);$('camera').setAttribute('aria-label','Switch camera, currently '+view);key.clear();if(state==='playing')announce(view.toUpperCase()+' CAMERA');canvas.focus();}
+function toggleView(){let cameras=['chase','cockpit','overhead'];view=cameras[(cameras.indexOf(view)+1)%3];$('camera').textContent=view==='chase'?'Rear chase':view[0].toUpperCase()+view.slice(1);$('camera').setAttribute('aria-label','Switch camera, currently '+view);key.clear();if(state==='playing')announce(view.toUpperCase()+' CAMERA');canvas.focus();}
 $('camera').onclick=toggleView;
 window.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||!recognized.includes(e.code))return;e.preventDefault();if(e.code==='KeyV'){if(!e.repeat)toggleView();return}if(e.code==='KeyP'||e.code==='Escape'){if(!e.repeat)pause();return}if(e.code==='Enter'&&state!=='playing'){if(!e.repeat)$('start').click();return}down(e.code);});
 window.addEventListener('keyup',e=>key.delete(e.code));window.addEventListener('blur',()=>{key.clear();if(state==='playing')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
@@ -74,7 +95,7 @@ function emit(x,y,color,n=8){for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,
 // Centerline route follower. Turns are genuine circular arcs, rather than a heading snap.
 const TURN_RADIUS=.38, CORNER_SPEED=.91;
 let guide=null, cameraAngle=-Math.PI/2, turnWheel=0;
-function newGuide(){guide={dir:3,tx:13.5,ty:13.5,arc:null};cameraAngle=player.a;turnWheel=0;}
+function newGuide(){guide={dir:3,tx:spawn.x,ty:spawn.y-1,arc:null};cameraAngle=player.a;turnWheel=0;}
 function exitsAt(g){return dirs.map((d,i)=>open(Math.floor(g.tx)+d[0],Math.floor(g.ty)+d[1])?i:-1).filter(i=>i>=0);}
 function nextChoice(g){
   const available=exitsAt(g), dir=g.dir;
@@ -88,7 +109,8 @@ function nextChoice(g){
   return {dir:available.includes(left)?left:available.includes(right)?right:(dir+2)%4,consume:false};
 }
 function moveCar(dt){
-  const p=player,g=guide,brake=held('Space'),turbo=held('ShiftLeft','ShiftRight')&&boost>1&&!brake;
+  const p=player,g=guide,boostHeld=held('ShiftLeft','ShiftRight'),accelerating=held('Space','ArrowUp','KeyW')||boostHeld;
+  const turbo=boostHeld&&boost>1;
   let cap=(turbo?4.0:2.75)+(power>0?.16:0);
   const choice=g.arc?null:nextChoice(g);
   let nextDistance=g.arc?0:hypot(g.tx-p.x,g.ty-p.y);
@@ -97,8 +119,8 @@ function moveCar(dt){
     let cornerDistance=Math.max(0,nextDistance-(Math.abs(choice.dir-g.dir)===2?0:TURN_RADIUS));
     cap=Math.min(cap,Math.sqrt(CORNER_SPEED*CORNER_SPEED+2*5.4*cornerDistance));
   }
-  const target=brake?0:cap;
-  p.speed+=clamp(target-p.speed,-(brake?8:6.4)*dt,4.3*dt);
+  const target=accelerating&&!g.arc?.reverse?cap:0;
+  p.speed+=clamp(target-p.speed,-(accelerating?6.4:8)*dt,4.3*dt);
   p.speed=Math.max(0,p.speed);
   boost=clamp(boost+(turbo&&!g.arc&&p.speed>2.8?-30:14)*dt,0,100);
   let budget=p.speed*dt,loops=0;
@@ -106,7 +128,7 @@ function moveCar(dt){
     if(g.arc){
       const a=g.arc;
       if(a.reverse){
-        if(brake)break;
+        if(!accelerating)break;
         a.theta=Math.min(Math.PI,a.theta+dt*2.8);p.a=a.start+a.theta;
         if(a.theta>=Math.PI){g.dir=a.out;g.arc=null;g.tx=p.x+dirs[g.dir][0];g.ty=p.y+dirs[g.dir][1];p.speed=0;}
         break;
@@ -191,7 +213,7 @@ rect3(-.12,-.12,W+.24,H+.24,-.055,'#192b3a','#41627f');
 rect3(0,0,W,H,0,'#192330');
 // Dashed centerline, fine asphalt tiles, and subtle junction lighting.
 for(let n of nodes){let {x,y}=n;rect3(x,y,1,1,0,((x+y)%2===0?'#192433':'#172130'));if(open(x-1,y)&&open(x+1,y)&&!(open(x,y-1)||open(x,y+1)))line3([x+.08,y+.5,.005],[x+.30,y+.5,.005],'#5c6a7b55',Math.max(.5,s*.025));if(open(x,y-1)&&open(x,y+1)&&!(open(x-1,y)||open(x+1,y)))line3([x+.5,y+.08,.005],[x+.5,y+.30,.005],'#5c6a7b55',Math.max(.5,s*.025));}
-rect3(13.14,14.12,.72,.76,.015,'#164737','#438f70');for(let i=0;i<3;i++)line3([13.2,14.25+i*.23,.018],[13.8,14.25+i*.23,.018],'#70e6b5aa',s*.03);
+rect3(spawn.x-.36,spawn.y-.38,.72,.76,.015,'#164737','#438f70');for(let i=0;i<3;i++)line3([spawn.x-.30,spawn.y-.25+i*.23,.018],[spawn.x+.30,spawn.y-.25+i*.23,.018],'#70e6b5aa',s*.03);
 for(let k of skids){let ca=Math.cos(k.a),sa=Math.sin(k.a);ctx.globalAlpha=Math.min(.45,k.t*.3);for(let v of [-.13,.13])line3([k.x-sa*v-ca*.1,k.y+ca*v-sa*.1,.008],[k.x-sa*v+ca*.1,k.y+ca*v+sa*.1,.008],'#05070b',s*.045);ctx.globalAlpha=1;}
 const z=.39;
 for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(!open(x,y)){
@@ -336,13 +358,13 @@ function drawTrackObjects(now,mirror=false){
   }
 }
 function miniMap(){
-  let size=clamp(Math.min(cw*.25,ch*.50),88,206),left=cw-size-9,top=8,ms=size/11.6;
+  let size=clamp(Math.min(cw*.30,ch*.59),105,245),left=cw-size-9,top=8,ms=size/11.6;
   panel(left,top,size,size+16,'#4f829c');ctx.save();ctx.beginPath();ctx.rect(left+3,top+3,size-6,size-6);ctx.clip();
   ctx.translate(left+size*.5,top+size*.5);ctx.rotate(-player.a-Math.PI/2);
   let XP=x=>(x-player.x)*ms,YP=y=>(y-player.y)*ms;
   for(let n of nodes){if(hypot(n.x+.5-player.x,n.y+.5-player.y)>9)continue;ctx.fillStyle='#345576';ctx.fillRect(XP(n.x),YP(n.y),ms+.15,ms+.15);}
   for(let d of dots.values()){if(hypot(d.x-player.x,d.y-player.y)>9)continue;ctx.fillStyle=d.power?'#68f2ff':'#f6c957';ctx.beginPath();ctx.arc(XP(d.x),YP(d.y),d.power?ms*.26:Math.max(1,ms*.11),0,7);ctx.fill();}
-  for(let e of opponents){if(e.dormant>0||e.delay>0)continue;ctx.fillStyle=power>0?'#91d6ff':e.color;ctx.beginPath();ctx.arc(XP(e.x),YP(e.y),Math.max(2.6,ms*.30),0,7);ctx.fill();}
+  for(let e of opponents){if(e.dormant>0||e.delay>0)continue;ctx.fillStyle=power>0?'#91d6ff':e.color;ctx.beginPath();ctx.arc(XP(e.x),YP(e.y),Math.max(3.0,ms*.32),0,7);ctx.fill();}
   ctx.restore();ctx.save();ctx.translate(left+size*.5,top+size*.5);polygon([[0,-ms*.59],[-ms*.4,ms*.4],[0,ms*.20],[ms*.4,ms*.4]],'#ffec73','#20160c',1);ctx.restore();
   ctx.fillStyle='#c6e1ef';ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillText('RADAR · HEADING UP',left+size*.5,top+size+11);ctx.textAlign='left';
 }
@@ -454,13 +476,34 @@ function drawRoundPod(x,y,r,heading=0,alpha=1){
 function chaseCameraPosition(){
   let a=cameraAngle,off=0;
   // Sample the entire camera-to-car segment; never put the camera inside a wall.
-  for(let k=.07;k<=.91;k+=.055){if(!passable(player.x-Math.cos(a)*k,player.y-Math.sin(a)*k,.075)){break;}off=k;}
+  for(let k=.07;k<=1.16;k+=.055){if(!passable(player.x-Math.cos(a)*k,player.y-Math.sin(a)*k,.075)){break;}off=k;}
   return {x:player.x-Math.cos(a)*off,y:player.y-Math.sin(a)*off,off};
 }
+// Direct rear profile, with rear glazing, fenders and visible tail lights.
+function drawRearPod(x,y,r,heading=0){
+  ctx.save();ctx.translate(x,y);ctx.rotate(heading);
+  ctx.fillStyle='#080d17a8';ctx.beginPath();ctx.ellipse(0,r*.67,r*1.15,r*.24,0,0,7);ctx.fill();
+  for(const side of [-1,1]){
+    ctx.fillStyle='#0a101b';ctx.beginPath();ctx.roundRect(side*r*.88-r*.18,r*.14,r*.36,r*.64,r*.10);ctx.fill();
+    ctx.fillStyle='#303b4a';ctx.fillRect(side*r*.88-r*.12,r*.28,r*.24,r*.06);
+  }
+  let shell=ctx.createRadialGradient(-r*.31,-r*.48,r*.05,0,r*.08,r*1.06);shell.addColorStop(0,'#fff4a0');shell.addColorStop(.34,'#ffdc3f');shell.addColorStop(.73,'#e7a312');shell.addColorStop(1,'#90610d');
+  ctx.fillStyle=shell;ctx.beginPath();ctx.ellipse(0,0,r,r*.83,0,0,7);ctx.fill();ctx.strokeStyle='#ffe16b';ctx.lineWidth=Math.max(1,r*.02);ctx.stroke();
+  // Near-vertical rear window (not a top-down canopy).
+  let glass=ctx.createLinearGradient(0,-r*.55,0,-r*.10);glass.addColorStop(0,'#436579');glass.addColorStop(1,'#142638');
+  ctx.fillStyle=glass;ctx.beginPath();ctx.ellipse(0,-r*.32,r*.62,r*.24,0,0,7);ctx.fill();ctx.strokeStyle='#0c1723';ctx.lineWidth=r*.055;ctx.stroke();
+  ctx.strokeStyle='#7ac7da';ctx.lineWidth=Math.max(1,r*.028);ctx.beginPath();ctx.ellipse(0,-r*.36,r*.50,r*.15,0,Math.PI*1.1,Math.PI*1.9);ctx.stroke();
+  ctx.fillStyle='#303a49';ctx.beginPath();ctx.roundRect(-r*.69,r*.30,r*1.38,r*.22,r*.075);ctx.fill();
+  let braking=!held('Space','ArrowUp','KeyW','ShiftLeft','ShiftRight');
+  for(const side of [-1,1]){ctx.fillStyle=braking?'#ff273b':'#d95a58';ctx.beginPath();ctx.roundRect(side*r*.41-r*.20,r*.34,r*.40,r*.10,r*.04);ctx.fill();}
+  ctx.fillStyle='#efda76';ctx.beginPath();ctx.roundRect(-r*.12,r*.36,r*.24,r*.09,r*.025);ctx.fill();
+  if(power>0){ctx.strokeStyle='#57f5ff';ctx.lineWidth=r*.05;ctx.beginPath();ctx.ellipse(0,0,r*1.07,r*.91,0,0,7);ctx.stroke();}
+  ctx.restore();
+}
 function drawChasePod(){
-  let p=screenPoint(player.x,player.y,.26),d=Math.max(.25,p[1]),r=clamp(.30*F/d,ch*.14,ch*.245);
-  let x=clamp(CX+p[0]*F/d,cw*.22,cw*.78),y=clamp(HY+(EYE_H-.26)*F/d,ch*.62,ch*.77);
-  drawRoundPod(x,y,r,clamp(wrapAngle(player.a-cameraAngle),-.65,.65)*.45,1);
+  let p=screenPoint(player.x,player.y,.23),d=Math.max(.25,p[1]),r=clamp(.235*F/d,ch*.115,ch*.207);
+  let x=clamp(CX+p[0]*F/d,cw*.22,cw*.78),y=clamp(HY+(EYE_H-.23)*F/d,ch*.65,ch*.76);
+  drawRearPod(x,y,r,clamp(wrapAngle(player.a-cameraAngle),-.65,.65)*.36);
 }
 function rearMirror(now){
   let w=Math.min(cw*.24,180),h=Math.min(ch*.175,65),x=9,y=8;
@@ -481,8 +524,8 @@ function drawPerspective(now,chase){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,cw,ch);
   camA=cameraAngle;camC=Math.cos(camA);camS=Math.sin(camA);
   let cp=chase?chaseCameraPosition():player;camX=cp.x;camY=cp.y;
-  EYE_H=chase?.57:.43;CX=cw*.5;HY=ch*(chase?.29:.425);
-  F=chase?Math.min(cw*.39,ch*.88):cw/(2*Math.tan(Math.PI*.29));
+  EYE_H=chase?.35:.43;CX=cw*.5;HY=ch*(chase?.46:.425);
+  F=chase?Math.min(cw*.43,ch*.94):cw/(2*Math.tan(Math.PI*.29));
   drawRoad();drawTubeCeiling();drawWalls();drawTrackObjects(now);
   if(chase){drawChasePod();chaseInstruments();}else cockpitHUD(now);
   rearMirror(now);miniMap();junctionHUD();warningHUD();
@@ -491,6 +534,6 @@ function draw(now){if(view==='overhead'){drawOverhead(now);junctionHUD();warning
 
 $('sound').onclick=toggleSound;$('sound').textContent=soundOn?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',String(soundOn));
 function updateHUD(){threats=threatScan();proximityPing();let n=total-dots.size;$('mScore').textContent=score;$('mLives').textContent='●'.repeat(lives)+'○'.repeat(3-lives);$('mCharges').textContent=n+'/'+total;$('mRound').textContent=round;document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key,q={ArrowLeft:-1,ArrowRight:1,ArrowDown:2}[k];b.classList.toggle('active',q!==undefined?queued===q:key.has(k));});$('score').textContent=String(score).padStart(5,'0');$('best').textContent=best.toLocaleString();$('round').textContent=String(round).padStart(2,'0');$('lives').innerHTML='●'.repeat(lives)+'<span class="mutedlife">'+ '●'.repeat(3-lives)+'</span>';$('charges').textContent=n+' / '+total;$('progress').style.width=(n/total*100)+'%';$('speed').textContent=Math.round(Math.abs(player.speed)*31);$('speedBar').style.width=Math.min(100,Math.abs(player.speed)/6.25*100)+'%';$('nitro').textContent=Math.round(boost)+'%';$('nitroBar').style.width=boost+'%';$('power').textContent=power>0?power.toFixed(1)+'s': 'OFFLINE';}
-initRound();updateHUD();
+setCircuit(circuitId);initRound();updateHUD();
 let last=performance.now(),acc=0,lastHud=0;function frame(ts){let elapsed=Math.min(.065,(ts-last)/1000);last=ts;acc+=elapsed;while(acc>=1/120){update(1/120);acc-=1/120;}draw(ts/1000);if(ts-lastHud>70){updateHUD();lastHud=ts;}requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
